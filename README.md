@@ -15,13 +15,13 @@ Live page: https://basileus-eth.github.io/coca-directory/
 
 ## Where the data comes from
 
-No script in this repo collects profiles. Claude built the data in a claude.ai conversation, using Claude in Chrome in a signed-in X session. For each chat it read the member list in the X web app, removed duplicates, and then fetched each member's public profile a few seconds apart. Claude handed the results over as files, which were merged here:
+No script in this repo collects profiles. Claude built the data in a claude.ai conversation. It used Claude in Chrome, signed in to X. For each chat it read the member list in the X web app, removed duplicates, and then fetched each member's public profile a few seconds apart. Claude handed the results over as files, which were merged here:
 
 - Blood Guard, Old World, New World, and Great Spirits (chats B, O, N, and G): 125 people, collected 2026-10-11 and 2026-10-12. Two Great Spirits members are left out at the owner's request, and the owner holds that list.
 - IRL & NFC Lisbon (L): merged as a patch. It added the chat to 51 people already listed and added 13 new records.
 - Auxiliaire (A) and Choir (C): taken from the member lists of those group chats on X on 2026-10-14. New members got records built from their public X profiles. People already listed only gained the chat tag, and their profile text was not refreshed.
 
-To refresh, ask Claude to do the same again for every chat and to return a `people.json` in the current shape: a blank `website` when someone lists none, and the exclusions and exceptions in this section kept. Then follow the steps under Updating.
+To refresh, ask Claude to do the same again for every chat and to return a `people.json` in the current shape: a blank `website` when someone lists none, the Choir exceptions in this section kept, and the Great Spirits exclusions applied (ask the owner for the list). Then follow the steps under Updating.
 
 `collected` still reads 2026-10-12, so the page's "Profiles as of" date predates the Auxiliaire and Choir additions.
 
