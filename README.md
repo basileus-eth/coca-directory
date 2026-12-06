@@ -11,4 +11,28 @@ Live page: https://basileus-eth.github.io/coca-directory/
 3. Run `node scripts/validate-data.mjs`.
 4. Run `node scripts/fetch-media.mjs`.
 5. Test locally with `python3 -m http.server`.
-6. Commit and push.
+6. Commit on a branch and open a pull request. Data refreshes go through a pull request too.
+
+## Where the data comes from
+
+No script in this repo collects profiles. `data/people.json` was assembled by hand from these sources:
+
+- Blood Guard, Old World, New World, and Great Spirits (chats B, O, N, and G): exported from Claude conversations as finished files, with every profile collected on 2026-10-12.
+- IRL & NFC Lisbon (L): a later Claude export, merged into the file. It added the chat to 51 people already listed and added 13 new records.
+- Auxiliaire (A) and Choir (C): taken from the member lists of those group chats on X on 2026-10-14. New members got records built from their public X profiles. People already listed only gained the chat tag, and their profile text was not refreshed.
+
+`collected` still reads 2026-10-12, so the page's "Profiles as of" date predates the Auxiliaire and Choir additions.
+
+Choir has two members on purpose who are not in the group chat: @theAngieTaylor and @luluixixix. Keep their `C` tag if you rebuild Choir from its member list.
+
+Write `people.json` with one-space indents (`JSON.stringify(data, null, 1)` in Node, or `json.dumps(data, ensure_ascii=False, indent=1)` in Python) and no trailing newline, so diffs stay small.
+
+## Adding a chat
+
+A new chat touches five places:
+
+1. The `chats` map in `data/people.json`.
+2. `SHORT` in `app.js`.
+3. A `--chip-x` color in `styles.css`, in the light theme and in both dark-theme blocks.
+4. The `.dot.X` and `.tag.X` rules in `styles.css`.
+5. The chat count in the intro sentence in `index.html` (it says "seven").
