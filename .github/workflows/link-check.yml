@@ -16,9 +16,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       # Check only the link fields. Scanning the raw JSON glues bio text onto URLs.
       - name: List the links in people.json
+        shell: bash
         run: |
           mkdir -p lychee
-          jq -r '.people[] | (.website, .bioLinks[], (.source | .[])) | select(. != null and . != "")' data/people.json | sort -u > lychee/links.txt
+          jq -r '.people[] | (.website, (.bioLinks // [])[], ((.source // {}) | .[])) | select(. != null and . != "")' data/people.json | sort -u > lychee/links.txt
+          test -s lychee/links.txt
       - name: Check the links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
         with:
