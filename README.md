@@ -36,7 +36,7 @@ A new chat touches five places:
 2. `SHORT` in `app.js`.
 3. A `--chip-x` color in `styles.css`, in the light theme and in both dark-theme blocks.
 4. The `.dot.X` and `.tag.X` rules in `styles.css`.
-5. The chat count in the intro sentence in `index.html` (it says "seven").
+5. The chat count in `index.html` (it says "seven"): the intro sentence, `<meta name="description">`, and `og:description`.
 
 ## Maintainer icon
 
@@ -50,3 +50,13 @@ rm -r "$F"
 ```
 
 When the owner changes their avatar, remake this file from the new video, or delete it and its two `<source>` lines in `index.html`.
+
+## Link preview
+
+`social-card.jpg` is the image X and other sites show when someone shares the page. It is 1200×630: `banner.jpg` scaled to 1200×400 on top, and `logo.jpg` at 230px centered on black below. To remake it, run this from the repo root after `npm install`:
+
+```bash
+node --input-type=module -e 'import sharp from "sharp"; const banner = await sharp("banner.jpg").resize(1200, 400).toBuffer(); const logo = await sharp("logo.jpg").resize(230, 230).toBuffer(); await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#000" } }).composite([{ input: banner, left: 0, top: 0 }, { input: logo, left: 485, top: 400 }]).jpeg({ quality: 82, mozjpeg: true }).toFile("social-card.jpg")'
+```
+
+The Open Graph tags in `index.html` use absolute URLs to the Pages site, so update them if the site moves.
