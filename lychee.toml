@@ -1,4 +1,4 @@
-accept = ["100..=103", "200..=299", "403", "429"]
+accept = ["100..=103", "200..=299", "403", "406", "429"] # 403, 406, 429: sites that block checkers, such as linktr.ee
 exclude = [
   '^https?://([a-z0-9-]+\.)*(x\.com|twitter\.com)(/|$)',
 ]
