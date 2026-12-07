@@ -14,12 +14,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Check links in people.json
+      # Check only the link fields. Scanning the raw JSON glues bio text onto URLs.
+      - name: List the links in people.json
+        shell: bash
+        run: |
+          mkdir -p lychee
+          trap 'echo "The link list could not be built from data/people.json. See the run log." > lychee/out.md' ERR
+          jq -r '.people[] | (.website, (.bioLinks // [])[], ((.source // {}) | .[])) | select(. != null and . != "")' data/people.json | sort -u > lychee/links.txt
+          test -s lychee/links.txt
+      - name: Check the links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
         with:
           fail: true
           output: lychee/out.md
-          args: --config lychee.toml --no-progress --format markdown data/people.json
+          args: --config lychee.toml --no-progress --format markdown lychee/links.txt
       - name: Find the open link-check issue
         id: existing
         if: failure()
