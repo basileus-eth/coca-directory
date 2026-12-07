@@ -20,7 +20,8 @@ jobs:
         run: |
           mkdir -p lychee
           trap 'echo "The link list could not be built from data/people.json. See the run log." > lychee/out.md' ERR
-          jq -r '.people[] | (.website, (.bioLinks // [])[], ((.source // {}) | .[])) | select(. != null and . != "")' data/people.json | sort -u > lychee/links.txt
+          # Skip links already marked in data/dead-links.json.
+          jq -r --slurpfile dead data/dead-links.json '($dead[0].urls // {} | keys) as $urls | ($dead[0].hosts // {} | keys) as $hosts | .people[] | (.website, (.bioLinks // [])[], ((.source // {}) | .[])) | select(. != null and . != "") | select(. as $u | $urls | index($u) | not) | select((capture("^https?://(www\\.)?(?<h>[^/:?#]+)").h | ascii_downcase) as $h | $hosts | any($h == . or ($h | endswith("." + .))) | not)' data/people.json | sort -u > lychee/links.txt
           test -s lychee/links.txt
       - name: Check the links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
