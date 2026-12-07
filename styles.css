@@ -175,6 +175,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .bio.empty { color: var(--muted); font-style: italic; }
 .bio a { color: var(--accent); text-decoration: none; }
 .bio a:hover { text-decoration: underline; }
+.dead-link { color: var(--muted); }
+.dead-tag { font-size: 0.75em; border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; font-size: 13px; }
 dt { font: 500 11px/1.9 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 dd { margin: 0; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.9; overflow-wrap: anywhere; }

@@ -28,6 +28,15 @@ Choir has two members on purpose who are not in the group chat: @theAngieTaylor 
 
 Write `people.json` with one-space indents (`JSON.stringify(data, null, 1)` in Node, or `json.dumps(data, ensure_ascii=False, indent=1)` in Python) and no trailing newline, so diffs stay small.
 
+## Dead links
+
+`data/dead-links.json` lists artist links that no longer work. The page shows them struck through, not clickable, with a "dead link" tag, and leaves the artist's text as written. The weekly link check skips them.
+
+- `hosts`: a whole site that is gone, such as `foundation.app`. Every link to it is marked, including links that later refreshes bring in.
+- `urls`: one link, written exactly as it appears in `website` or `bioLinks`.
+
+Keep both `hosts` and `urls`, as `{}` when empty. Each entry has `since` (the date it was found dead, YYYY-MM-DD) and `note` (shown when you hover over the link). Mark a link only when it is clearly gone: a "not found" page from a site that is otherwise up, seen in two separate fetches (they can be on the same day), or a whole site that has shut down. Timeouts, server errors, and expired certificates often come back, so leave those alone. Before each profile refresh, open every marked link and delete entries that work again, since the weekly check no longer tests them. `validate-data.mjs` fails on an entry with no date or note, and on a `urls` entry that no profile uses anymore, which happens when an artist fixes their link. Delete that entry.
+
 ## Adding a chat
 
 A new chat touches five places:

@@ -37,6 +37,38 @@ function externalLink(href, text) {
   return a;
 }
 
+let deadHosts = {};
+let deadUrls = new Map();
+
+function loadDeadLinks(data) {
+  deadHosts = data.hosts ?? {}; // a missing key means nothing is marked
+  deadUrls = new Map(Object.entries(data.urls ?? {}).map(([url, entry]) => [httpUrl(url), entry]));
+}
+
+// Same host rule as the jq filter in .github/workflows/link-check.yml; keep them in step.
+function deadEntry(href) {
+  if (deadUrls.has(href)) return deadUrls.get(href);
+  const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+  const match = Object.keys(deadHosts).find(h => host === h || host.endsWith(`.${h}`));
+  return match ? deadHosts[match] : null;
+}
+
+// A link listed in data/dead-links.json shows struck through, unclickable, with a "dead link" tag.
+function artistLink(href, text) {
+  const dead = deadEntry(href);
+  if (!dead) return externalLink(href, text);
+  const span = document.createElement("span");
+  span.className = "dead-link";
+  span.title = `${dead.note} (found dead ${dead.since})`;
+  const struck = document.createElement("s");
+  struck.textContent = text;
+  const tag = document.createElement("span");
+  tag.className = "dead-tag";
+  tag.textContent = "dead link";
+  span.append(struck, " ", tag);
+  return span;
+}
+
 function appendLinkified(parent, text) {
   const re = /(https?:\/\/[^\s<>"']+)|(^|[^\w])@([A-Za-z0-9_]{1,15})/g;
   let last = 0;
@@ -47,7 +79,7 @@ function appendLinkified(parent, text) {
       const raw = match[1];
       const trimmed = raw.replace(/[.,;:)…]+$/, "");
       const href = httpUrl(trimmed);
-      parent.append(href ? externalLink(href, pretty(trimmed)) : document.createTextNode(trimmed));
+      parent.append(href ? artistLink(href, pretty(trimmed)) : document.createTextNode(trimmed));
       if (raw.length > trimmed.length) parent.append(document.createTextNode(raw.slice(trimmed.length)));
     } else {
       if (match[2]) parent.append(document.createTextNode(match[2]));
@@ -220,7 +252,7 @@ function textBlock(p) {
   siteTerm.textContent = "Website";
   const site = document.createElement("dd");
   const siteHref = httpUrl(p.website);
-  if (siteHref) site.append(externalLink(siteHref, pretty(siteHref)));
+  if (siteHref) site.append(artistLink(siteHref, pretty(siteHref)));
   list.append(siteTerm, site);
   const extras = [];
   for (const link of p.bioLinks) {
@@ -234,7 +266,7 @@ function textBlock(p) {
     const ul = document.createElement("ul");
     for (const href of extras) {
       const li = document.createElement("li");
-      li.append(externalLink(href, pretty(href)));
+      li.append(artistLink(href, pretty(href)));
       ul.append(li);
     }
     dd.append(ul);
@@ -558,13 +590,15 @@ whenImageFails(document.getElementById("site-logo"), () => {
 
 async function main() {
   try {
-    const [peopleRes, mediaRes] = await Promise.all([
+    const [peopleRes, mediaRes, deadRes] = await Promise.all([
       fetch("data/people.json"),
       fetch("data/media-manifest.json"),
+      fetch("data/dead-links.json"),
     ]);
-    if (!peopleRes.ok || !mediaRes.ok) throw new Error("missing data");
+    if (!peopleRes.ok || !mediaRes.ok || !deadRes.ok) throw new Error("missing data");
     const directory = await peopleRes.json();
     media = (await mediaRes.json()).media || {};
+    loadDeadLinks(await deadRes.json());
     render(directory);
     document.getElementById("loading").hidden = true;
     const hash = decodeURIComponent(location.hash.slice(1));

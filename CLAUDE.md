@@ -12,7 +12,7 @@ The public CoCA Artist Directory. A static site with no build step: `index.html`
 
 - Run: `python3 -m http.server` from the repo root, then open http://localhost:8000.
 - Check: `node scripts/validate-data.mjs`. There is no `just check`, no test suite, and no git hook in this repo, so run it yourself before each commit. If it already fails on `main`, say so in the PR and leave unrelated data alone.
-- Links: `.github/workflows/link-check.yml` runs lychee each Monday (or by hand from the Actions tab) on the `website`, `bioLinks`, and `source` image links in `data/people.json`, not on bio text, and opens or updates an issue when links break. It skips X links and counts 403, 406, and 429 as passing (see `lychee.toml`), and it does not run on pull requests.
+- Links: `.github/workflows/link-check.yml` runs lychee each Monday (or by hand from the Actions tab) on the `website`, `bioLinks`, and `source` image links in `data/people.json`, not on bio text, and opens or updates an issue when links break. It skips X links and links already marked in `data/dead-links.json`, and counts 403, 406, and 429 as passing (see `lychee.toml`), and it does not run on pull requests.
 - Media: `node scripts/fetch-media.mjs` needs `npm install` (for sharp) and downloads from X. Files in `media/originals/` stay byte-for-byte as downloaded.
 
 ## Deploy

@@ -1,0 +1,8 @@
+{
+ "hosts": {
+  "foundation.app": { "since": "2026-12-07", "note": "Foundation is offline" }
+ },
+ "urls": {
+  "http://www.linktr.ee/arlosinclair.com": { "since": "2026-12-07", "note": "Page not found" }
+ }
+}

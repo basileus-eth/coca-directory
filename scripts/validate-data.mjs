@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Fail if data/people.json has a non-http(s) URL, a shortener, a repeated
-// handle, or a person without a handle or name.
+// handle, or a person without a handle or name. Also fail on an incomplete,
+// malformed, or unused entry in data/dead-links.json.
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -62,6 +63,23 @@ const seen = new Map();
     if (SHORTENERS.has(host)) problems.push(`${label}: ${where} still uses shortener ${host}: ${value}`);
   }
 });
+
+// data/dead-links.json: each entry needs a since date and a note; a listed URL must still be in the data.
+const DEAD = path.join(ROOT, "data/dead-links.json");
+const dead = JSON.parse(await fs.readFile(DEAD, "utf8"));
+const allUrls = new Set((directory.people || []).flatMap(p => [p.website, ...(p.bioLinks || [])]).filter(Boolean));
+for (const kind of ["hosts", "urls"]) {
+  if (typeof dead[kind] !== "object" || dead[kind] === null || Array.isArray(dead[kind])) problems.push(`dead-links: "${kind}" must be an object, even when empty ({})`);
+}
+for (const [kind, entries] of [["hosts", dead.hosts || {}], ["urls", dead.urls || {}]]) {
+  for (const [key, entry] of Object.entries(entries)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry?.since || "") || !String(entry?.note || "").trim()) {
+      problems.push(`dead-links ${kind} ${key}: needs a since date (YYYY-MM-DD) and a note`);
+    }
+    if (kind === "hosts" && !/^(?!www\.)[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(key)) problems.push(`dead-links hosts ${key}: write a bare host such as foundation.app`);
+    if (kind === "urls" && !allUrls.has(key)) problems.push(`dead-links urls ${key}: no website or bioLinks entry uses it; remove it`);
+  }
+}
 
 if (problems.length) {
   for (const problem of problems) console.error(problem);
