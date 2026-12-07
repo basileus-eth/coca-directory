@@ -41,8 +41,8 @@ let deadHosts = {};
 let deadUrls = new Map();
 
 function loadDeadLinks(data) {
-  deadHosts = data.hosts;
-  deadUrls = new Map(Object.entries(data.urls).map(([url, entry]) => [httpUrl(url), entry]));
+  deadHosts = data.hosts ?? {}; // a missing key means nothing is marked
+  deadUrls = new Map(Object.entries(data.urls ?? {}).map(([url, entry]) => [httpUrl(url), entry]));
 }
 
 // Same host rule as the jq filter in .github/workflows/link-check.yml; keep them in step.
