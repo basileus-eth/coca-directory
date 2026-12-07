@@ -9,7 +9,7 @@ Live page: https://basileus-eth.github.io/coca-directory/
 1. Replace `data/people.json`.
 2. Run `node scripts/resolve-links.mjs` and review `data/link-report.md`.
 3. Run `node scripts/validate-data.mjs`.
-4. Run `node scripts/fetch-media.mjs`. If `git status` shows `media/originals/basileus_eth-avatar.jpg` as changed, redo the animated icon (see Maintainer icon).
+4. Run `node scripts/fetch-media.mjs`, with `--refresh` after a profile refresh so changed avatars and banners download again. If `git status` shows `media/originals/basileus_eth-avatar.*` as changed, redo the animated icon (see Maintainer icon).
 5. Test locally with `python3 -m http.server`.
 6. Commit on a branch and open a pull request. Data refreshes go through a pull request too.
 
@@ -40,7 +40,7 @@ A new chat touches five places:
 
 ## Maintainer icon
 
-The "Maintained by" icon in the header and footer is `media/web/basileus_eth-avatar-256.webp`, which each refresh updates from X. Visitors who allow motion see `assets/basileus-avatar.webp` instead, an animated copy made by hand from the owner's 8-second video of the same art (ask the owner for it; it is not in the repo). To remake it, run this from the repo root after `npm install`, with ffmpeg installed:
+The "Maintained by" icon in the header and footer is `media/web/basileus_eth-avatar-256.webp`, which each refresh updates from X. Visitors who allow motion see `assets/basileus-avatar.webp` instead, an animated copy made by hand from the owner's 8-second video of the same art (ask the owner for it; it is not in the repo). To remake it, run this from the repo root after `npm install`, with ffmpeg installed. Replace `video.mp4` with the path to the owner's video, kept outside the repo:
 
 ```bash
 F=$(mktemp -d)
