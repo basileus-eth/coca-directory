@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p lychee
           trap 'echo "The link list could not be built from data/people.json. See the run log." > lychee/out.md' ERR
-          # Skip links already marked in data/dead-links.json.
+          # Skip links already marked in data/dead-links.json. Same host rule as deadEntry in app.js; keep them in step.
           jq -r --slurpfile dead data/dead-links.json '($dead[0].urls // {} | keys) as $urls | ($dead[0].hosts // {} | keys) as $hosts | .people[] | (.website, (.bioLinks // [])[], ((.source // {}) | .[])) | select(. != null and . != "") | select(. as $u | $urls | index($u) | not) | select((capture("^https?://(www\\.)?(?<h>[^/:?#]+)").h | ascii_downcase) as $h | $hosts | any(. as $d | $h == $d or ($h | endswith("." + $d))) | not)' data/people.json | sort -u > lychee/links.txt
           test -s lychee/links.txt
       - name: Check the links

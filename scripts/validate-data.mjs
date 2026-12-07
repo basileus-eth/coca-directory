@@ -68,7 +68,10 @@ const seen = new Map();
 const DEAD = path.join(ROOT, "data/dead-links.json");
 const dead = JSON.parse(await fs.readFile(DEAD, "utf8"));
 const allUrls = new Set((directory.people || []).flatMap(p => [p.website, ...(p.bioLinks || [])]).filter(Boolean));
-for (const [kind, entries] of [["hosts", dead.hosts], ["urls", dead.urls]]) {
+for (const kind of ["hosts", "urls"]) {
+  if (typeof dead[kind] !== "object" || dead[kind] === null || Array.isArray(dead[kind])) problems.push(`dead-links: "${kind}" must be an object, even when empty ({})`);
+}
+for (const [kind, entries] of [["hosts", dead.hosts || {}], ["urls", dead.urls || {}]]) {
   for (const [key, entry] of Object.entries(entries)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(entry?.since || "") || !String(entry?.note || "").trim()) {
       problems.push(`dead-links ${kind} ${key}: needs a since date (YYYY-MM-DD) and a note`);

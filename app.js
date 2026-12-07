@@ -45,6 +45,7 @@ function loadDeadLinks(data) {
   deadUrls = new Map(Object.entries(data.urls).map(([url, entry]) => [httpUrl(url), entry]));
 }
 
+// Same host rule as the jq filter in .github/workflows/link-check.yml; keep them in step.
 function deadEntry(href) {
   if (deadUrls.has(href)) return deadUrls.get(href);
   const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
