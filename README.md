@@ -37,3 +37,7 @@ A new chat touches five places:
 3. A `--chip-x` color in `styles.css`, in the light theme and in both dark-theme blocks.
 4. The `.dot.X` and `.tag.X` rules in `styles.css`.
 5. The chat count in the intro sentence in `index.html` (it says "seven").
+
+## Maintainer icon
+
+The "Maintained by" icon in the header and footer is `media/web/basileus_eth-avatar-256.webp`, which each refresh updates from X. Visitors who allow motion see `assets/basileus-avatar.webp` instead, an animated copy made by hand from the owner's 8-second video of the same art: frames taken at 15 fps, every second frame kept, scaled to 72px, and joined with sharp (`sharp(frames, { join: { animated: true } }).webp({ quality: 50, loop: 0, delay: 133 })`). When the owner changes their avatar, remake this file from the new video, or delete it and its two `<source>` lines in `index.html`.
