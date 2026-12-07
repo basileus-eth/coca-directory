@@ -9,7 +9,7 @@ Live page: https://basileus-eth.github.io/coca-directory/
 1. Replace `data/people.json`.
 2. Run `node scripts/resolve-links.mjs` and review `data/link-report.md`.
 3. Run `node scripts/validate-data.mjs`.
-4. Run `node scripts/fetch-media.mjs`. If @basileus_eth's avatar changed, redo the animated icon (see Maintainer icon).
+4. Run `node scripts/fetch-media.mjs`. If `git status` shows `media/web/basileus_eth-avatar-256.webp` as changed, redo the animated icon (see Maintainer icon).
 5. Test locally with `python3 -m http.server`.
 6. Commit on a branch and open a pull request. Data refreshes go through a pull request too.
 
@@ -40,4 +40,4 @@ A new chat touches five places:
 
 ## Maintainer icon
 
-The "Maintained by" icon in the header and footer is `media/web/basileus_eth-avatar-256.webp`, which each refresh updates from X. Visitors who allow motion see `assets/basileus-avatar.webp` instead, an animated copy made by hand from the owner's 8-second video of the same art. The owner keeps the video, and it is not in the repo. Frames were taken at 15 fps and 192px (with `ffmpeg -i video.mp4 -vf fps=15,scale=192:-1 frames/%03d.png`, or any tool that does the same), every second frame kept, scaled to 72px, and joined with sharp (`sharp(frames, { join: { animated: true } }).webp({ quality: 50, loop: 0, delay: 133 })`). When the owner changes their avatar, remake this file from the new video, or delete it and its two `<source>` lines in `index.html`.
+The "Maintained by" icon in the header and footer is `media/web/basileus_eth-avatar-256.webp`, which each refresh updates from X. Visitors who allow motion see `assets/basileus-avatar.webp` instead, an animated copy made by hand from the owner's 8-second video of the same art (ask the owner for it; it is not in the repo). To remake it, run `mkdir frames && ffmpeg -i video.mp4 -vf fps=7.5,scale=72:-1 frames/%03d.png`, then in Node join the sorted PNG paths with sharp: `sharp(paths, { join: { animated: true } }).webp({ quality: 50, loop: 0, delay: 133 })`. When the owner changes their avatar, remake this file from the new video, or delete it and its two `<source>` lines in `index.html`.
