@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fail if data/people.json has a non-http(s) URL, a shortener, a repeated
-// handle, or a person without a handle or name, or if data/dead-links.json
-// has an incomplete or unused entry.
+// handle, or a person without a handle or name. Also fail on an incomplete,
+// malformed, or unused entry in data/dead-links.json.
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -66,9 +66,9 @@ const seen = new Map();
 
 // data/dead-links.json: each entry needs a since date and a note; a listed URL must still be in the data.
 const DEAD = path.join(ROOT, "data/dead-links.json");
-const dead = JSON.parse(await fs.readFile(DEAD, "utf8").catch(() => "{}"));
+const dead = JSON.parse(await fs.readFile(DEAD, "utf8"));
 const allUrls = new Set((directory.people || []).flatMap(p => [p.website, ...(p.bioLinks || [])]).filter(Boolean));
-for (const [kind, entries] of [["hosts", dead.hosts || {}], ["urls", dead.urls || {}]]) {
+for (const [kind, entries] of [["hosts", dead.hosts], ["urls", dead.urls]]) {
   for (const [key, entry] of Object.entries(entries)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(entry?.since || "") || !String(entry?.note || "").trim()) {
       problems.push(`dead-links ${kind} ${key}: needs a since date (YYYY-MM-DD) and a note`);

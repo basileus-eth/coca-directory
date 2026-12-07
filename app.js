@@ -41,8 +41,8 @@ let deadHosts = {};
 let deadUrls = new Map();
 
 function loadDeadLinks(data) {
-  deadHosts = data?.hosts || {};
-  deadUrls = new Map(Object.entries(data?.urls || {}).map(([url, entry]) => [httpUrl(url), entry]));
+  deadHosts = data.hosts;
+  deadUrls = new Map(Object.entries(data.urls).map(([url, entry]) => [httpUrl(url), entry]));
 }
 
 function deadEntry(href) {
@@ -592,12 +592,12 @@ async function main() {
     const [peopleRes, mediaRes, deadRes] = await Promise.all([
       fetch("data/people.json"),
       fetch("data/media-manifest.json"),
-      fetch("data/dead-links.json").catch(() => null),
+      fetch("data/dead-links.json"),
     ]);
-    if (!peopleRes.ok || !mediaRes.ok) throw new Error("missing data");
+    if (!peopleRes.ok || !mediaRes.ok || !deadRes.ok) throw new Error("missing data");
     const directory = await peopleRes.json();
     media = (await mediaRes.json()).media || {};
-    loadDeadLinks(deadRes?.ok ? await deadRes.json().catch(() => null) : null);
+    loadDeadLinks(await deadRes.json());
     render(directory);
     document.getElementById("loading").hidden = true;
     const hash = decodeURIComponent(location.hash.slice(1));
