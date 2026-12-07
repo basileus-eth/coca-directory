@@ -73,6 +73,7 @@ for (const [kind, entries] of [["hosts", dead.hosts || {}], ["urls", dead.urls |
     if (!/^\d{4}-\d{2}-\d{2}$/.test(entry?.since || "") || !String(entry?.note || "").trim()) {
       problems.push(`dead-links ${kind} ${key}: needs a since date (YYYY-MM-DD) and a note`);
     }
+    if (kind === "hosts" && !/^(?!www\.)[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(key)) problems.push(`dead-links hosts ${key}: write a bare host such as foundation.app`);
     if (kind === "urls" && !allUrls.has(key)) problems.push(`dead-links urls ${key}: no website or bioLinks entry uses it; remove it`);
   }
 }

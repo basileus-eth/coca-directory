@@ -58,7 +58,7 @@ function artistLink(href, text) {
   if (!dead) return externalLink(href, text);
   const span = document.createElement("span");
   span.className = "dead-link";
-  span.title = `${dead.note || "Dead link"} (checked ${dead.since || "recently"})`;
+  span.title = `${dead.note || "Dead link"} (dead since ${dead.since || "recently"})`;
   const struck = document.createElement("s");
   struck.textContent = text;
   const tag = document.createElement("span");
