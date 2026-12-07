@@ -1,11 +1,11 @@
 {
- "generated": "2026-10-15T02:13:54.222Z",
+ "generated": "2026-12-07T04:22:22.977Z",
  "media": {
   "basileus_eth": {
    "avatar": {
     "original": "media/originals/basileus_eth-avatar.jpg",
-    "w": 382,
-    "h": 382,
+    "w": 400,
+    "h": 400,
     "src256": "media/web/basileus_eth-avatar-256.webp",
     "src512": "media/web/basileus_eth-avatar-512.webp"
    },
@@ -16,7 +16,7 @@
     "src750": "media/web/basileus_eth-banner-750.webp",
     "src1500": "media/web/basileus_eth-banner-1500.webp"
    },
-   "color": "#f8f8f8"
+   "color": "#080808"
   },
   "unityofmulti": {
    "avatar": {
@@ -118,7 +118,7 @@
     "src750": "media/web/cerenyuzgul-banner-750.webp",
     "src1500": "media/web/cerenyuzgul-banner-1500.webp"
    },
-   "color": "#183848"
+   "color": "#e8a898"
   },
   "plutonicmind": {
    "avatar": {
@@ -1223,7 +1223,7 @@
     "src750": "media/web/missalsimpson-banner-750.webp",
     "src1500": "media/web/missalsimpson-banner-1500.webp"
    },
-   "color": "#080808"
+   "color": "#c8c8c8"
   },
   "_theperfesser": {
    "avatar": {
@@ -1563,7 +1563,7 @@
     "src750": "media/web/Arthemort-banner-750.webp",
     "src1500": "media/web/Arthemort-banner-1500.webp"
    },
-   "color": "#a8b8c8"
+   "color": "#180808"
   },
   "sami_rain_gold": {
    "avatar": {
@@ -1597,7 +1597,7 @@
     "src750": "media/web/bygrida-banner-750.webp",
     "src1500": "media/web/bygrida-banner-1500.webp"
    },
-   "color": "#181838"
+   "color": "#f80808"
   },
   "4th_perspective": {
    "avatar": {
@@ -1954,7 +1954,7 @@
     "src750": "media/web/busrasuhaydar-banner-750.webp",
     "src1500": "media/web/busrasuhaydar-banner-1500.webp"
    },
-   "color": "#f85808"
+   "color": "#483828"
   },
   "p1abypia": {
    "avatar": {
@@ -1971,7 +1971,7 @@
     "src750": "media/web/p1abypia-banner-750.webp",
     "src1500": "media/web/p1abypia-banner-1500.webp"
    },
-   "color": "#d8d8d8"
+   "color": "#080808"
   },
   "johnkarp": {
    "avatar": {
@@ -2214,8 +2214,8 @@
   "carlosmarcialt": {
    "avatar": {
     "original": "media/originals/carlosmarcialt-avatar.jpg",
-    "w": 400,
-    "h": 400,
+    "w": 384,
+    "h": 384,
     "src256": "media/web/carlosmarcialt-avatar-256.webp",
     "src512": "media/web/carlosmarcialt-avatar-512.webp"
    },
@@ -2226,7 +2226,7 @@
     "src750": "media/web/carlosmarcialt-banner-750.webp",
     "src1500": "media/web/carlosmarcialt-banner-1500.webp"
    },
-   "color": "#484828"
+   "color": "#c8b8f8"
   },
   "vbonapace": {
    "avatar": {
@@ -2384,8 +2384,8 @@
   "neonglitch86": {
    "avatar": {
     "original": "media/originals/neonglitch86-avatar.jpg",
-    "w": 399,
-    "h": 399,
+    "w": 400,
+    "h": 400,
     "src256": "media/web/neonglitch86-avatar-256.webp",
     "src512": "media/web/neonglitch86-avatar-512.webp"
    },
