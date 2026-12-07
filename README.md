@@ -9,7 +9,7 @@ Live page: https://basileus-eth.github.io/coca-directory/
 1. Replace `data/people.json`.
 2. Run `node scripts/resolve-links.mjs` and review `data/link-report.md`.
 3. Run `node scripts/validate-data.mjs`.
-4. Run `node scripts/fetch-media.mjs`.
+4. Run `node scripts/fetch-media.mjs`, with `--refresh` after a profile refresh so changed avatars and banners download again. If `git status` shows `media/originals/basileus_eth-avatar.*` as changed, redo the animated icon (see Maintainer icon).
 5. Test locally with `python3 -m http.server`.
 6. Commit on a branch and open a pull request. Data refreshes go through a pull request too.
 
@@ -37,3 +37,16 @@ A new chat touches five places:
 3. A `--chip-x` color in `styles.css`, in the light theme and in both dark-theme blocks.
 4. The `.dot.X` and `.tag.X` rules in `styles.css`.
 5. The chat count in the intro sentence in `index.html` (it says "seven").
+
+## Maintainer icon
+
+The "Maintained by" icon in the header and footer is `media/web/basileus_eth-avatar-256.webp`, which each refresh updates from X. Visitors who allow motion see `assets/basileus-avatar.webp` instead, an animated copy made by hand from the owner's 8-second video of the same art (ask the owner for it; it is not in the repo). To remake it, run this from the repo root after `npm install`, with ffmpeg installed. Replace `video.mp4` with the path to the owner's video, kept outside the repo:
+
+```bash
+F=$(mktemp -d)
+ffmpeg -i video.mp4 -vf fps=7.5,scale=72:-1:flags=lanczos "$F/%03d.png"
+node --input-type=module -e 'import sharp from "sharp"; import fs from "node:fs"; const d = process.argv[1]; const paths = fs.readdirSync(d).sort().map(f => d + "/" + f); await sharp(paths, { join: { animated: true } }).webp({ quality: 50, loop: 0, delay: paths.map(() => 133) }).toFile("assets/basileus-avatar.webp")' "$F"
+rm -r "$F"
+```
+
+When the owner changes their avatar, remake this file from the new video, or delete it and its two `<source>` lines in `index.html`.

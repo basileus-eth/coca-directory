@@ -118,6 +118,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .notice { font-size: 13.5px; }
 .maintainer { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; min-width: 0; }
 .maintainer img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rule); background: #000; flex: 0 0 auto; }
+.maintainer picture { display: flex; flex: 0 0 auto; }
 .maintainer a { color: var(--accent); text-decoration: none; }
 .maintainer a:hover { text-decoration: underline; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
