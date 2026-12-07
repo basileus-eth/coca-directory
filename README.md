@@ -11,4 +11,30 @@ Live page: https://basileus-eth.github.io/coca-directory/
 3. Run `node scripts/validate-data.mjs`.
 4. Run `node scripts/fetch-media.mjs`.
 5. Test locally with `python3 -m http.server`.
-6. Commit and push.
+6. Commit on a branch and open a pull request. Data refreshes go through a pull request too.
+
+## Where the data comes from
+
+No script in this repo collects profiles. Claude built the data in a claude.ai conversation. It used Claude in Chrome, in a browser already signed in to X. For each chat it read the member list in the X web app, removed duplicates, and then fetched each member's public profile a few seconds apart. Claude handed the results over as files, which were merged here:
+
+- Blood Guard, Old World, New World, and Great Spirits (chats B, O, N, and G): 125 people, collected 2026-10-11 and 2026-10-12. Two Great Spirits members are left out at the owner's request, and the owner holds that list.
+- IRL & NFC Lisbon (L): merged as a patch. It added the chat to 51 people already listed and added 13 new records.
+- Auxiliaire (A) and Choir (C): taken from the member lists of those group chats on X on 2026-10-14. New members got records built from their public X profiles. People already listed only gained the chat tag, and their profile text was not refreshed.
+
+To refresh, ask Claude to do the same again for every chat and to return a `people.json` in the current shape: a blank `website` when someone lists none, the Choir exceptions in this section kept, and the Great Spirits exclusions applied (ask the owner for the list; without it, leave Great Spirits unchanged). Then follow the steps under Updating.
+
+`collected` still reads 2026-10-12, so the page's "Profiles as of" date predates the Auxiliaire and Choir additions.
+
+Choir has two members on purpose who are not in the group chat: @theAngieTaylor and @luluixixix. Keep their `C` tag if you rebuild Choir from its member list.
+
+Write `people.json` with one-space indents (`JSON.stringify(data, null, 1)` in Node, or `json.dumps(data, ensure_ascii=False, indent=1)` in Python) and no trailing newline, so diffs stay small.
+
+## Adding a chat
+
+A new chat touches five places:
+
+1. The `chats` map in `data/people.json`.
+2. `SHORT` in `app.js`.
+3. A `--chip-x` color in `styles.css`, in the light theme and in both dark-theme blocks.
+4. The `.dot.X` and `.tag.X` rules in `styles.css`.
+5. The chat count in the intro sentence in `index.html` (it says "seven").
