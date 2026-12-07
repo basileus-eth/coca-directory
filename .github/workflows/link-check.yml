@@ -19,6 +19,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p lychee
+          trap 'echo "The link list could not be built from data/people.json. See the run log." > lychee/out.md' ERR
           jq -r '.people[] | (.website, (.bioLinks // [])[], ((.source // {}) | .[])) | select(. != null and . != "")' data/people.json | sort -u > lychee/links.txt
           test -s lychee/links.txt
       - name: Check the links
