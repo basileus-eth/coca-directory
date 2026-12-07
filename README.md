@@ -50,3 +50,7 @@ rm -r "$F"
 ```
 
 When the owner changes their avatar, remake this file from the new video, or delete it and its two `<source>` lines in `index.html`.
+
+## Link preview
+
+`social-card.jpg` is the image X and other sites show when someone shares the page. It is 1200×630: `banner.jpg` scaled to 1200×400 on top, and `logo.jpg` at 230px centered on black below. The Open Graph tags in `index.html` use absolute URLs to the Pages site, so update them if the site moves.
