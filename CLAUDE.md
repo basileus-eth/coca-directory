@@ -1,8 +1,8 @@
 # Claude Code rules for coca-directory
 
-This repo sits in `~/code`, outside `~/emperor`, so `~/emperor/CLAUDE.md` does not load on its own. Read it first. It covers git, anonymity, secrets, code, review, and prose, and wins where this file differs. If that file is missing, stop and ask the owner before any push, `gh` write call, or account, remote, or credential change, and if you cannot ask, do none of them. Otherwise follow the rules below and `README.md`.
+The basileus-process plugin, enabled in `.claude/settings.json`, loads the shared basileus-eth rules (`rules.md` in basileus-eth/dev-process) at session start. They cover git, anonymity, secrets, code, review, and prose, and win where this file differs. If they did not load, stop and ask the owner before any push, `gh` write call, or account, remote, or credential change, and if you cannot ask, do none of them. Otherwise follow the rules below and `README.md`.
 
-Land every change with the `/basileus-pr` skill.
+Land every change with the `basileus-process:pr` skill.
 
 ## What this is
 

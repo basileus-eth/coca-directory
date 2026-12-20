@@ -6,7 +6,7 @@ Live page: https://basileus-eth.github.io/coca-directory/
 
 ## Updating
 
-Run `just hooks` once per clone to turn on the pre-commit checks (identity, gitleaks, and `just check`; needs `just` and `gitleaks`).
+Run `just hooks` once per clone to turn on the pre-commit checks (identity, gitleaks, and `just check`; needs `just`, `gitleaks`, and the owner's private identity denylist at `~/.config/git/identity-denylist`, without which every commit is refused). The commit-msg hook also checks each commit message.
 
 1. Replace `data/people.json`.
 2. Run `node scripts/resolve-links.mjs` and review `data/link-report.md`.

@@ -46,6 +46,10 @@ while IFS= read -r p; do
     echo "identity-check: identity-skip line '$p' is not a staged file" >&2
     exit 1
   fi
+  if [[ "$p" == .githooks/identity-skip ]]; then
+    echo "identity-check: identity-skip cannot skip itself" >&2
+    exit 1
+  fi
   SKIP+=(":(exclude,literal)$p")
 done < <(git show :.githooks/identity-skip 2>/dev/null || true)
 
