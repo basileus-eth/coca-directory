@@ -10,9 +10,10 @@
 # Called from the pre-commit and commit-msg hooks. Fails loudly if the denylist
 # is missing -- no silent pass.
 #
-# .githooks/identity-skip (tracked, optional): one file path per line whose
-# staged content is not scanned, for public data that matches by chance (another
-# person's name). File names, identities, and the message are still checked.
+# .githooks/identity-skip (tracked, optional): one exact staged file path per
+# line (not itself, no folders or wildcards) whose staged content is not
+# scanned, for public data that matches by chance (another person's name).
+# File names, identities, and the message are still checked.
 
 set -euo pipefail
 
@@ -41,8 +42,8 @@ SKIP=()
 # read the staged copy, so the list that applies is the one this commit carries
 while IFS= read -r p; do
   [[ -z "$p" || "$p" == \#* ]] && continue
-  # only exact staged files, so a wildcard or a folder cannot hide the whole scan
-  if ! git cat-file -e ":$p" 2>/dev/null; then
+  # only a staged file in git's own spelling, so a wildcard, a folder, or ./x cannot hide more
+  if [[ "$(git ls-files -- ":(literal)$p")" != "$p" ]]; then
     echo "identity-check: identity-skip line '$p' is not a staged file" >&2
     exit 1
   fi
