@@ -30,6 +30,8 @@ function httpUrl(value) {
 
 const problems = [];
 const directory = JSON.parse(await fs.readFile(PEOPLE, "utf8"));
+const DEAD = path.join(ROOT, "data/dead-links.json");
+const dead = JSON.parse(await fs.readFile(DEAD, "utf8"));
 const seen = new Map();
 
 (directory.people || []).forEach((person, index) => {
@@ -60,13 +62,12 @@ const seen = new Map();
       continue;
     }
     const host = hostOf(value);
-    if (SHORTENERS.has(host)) problems.push(`${label}: ${where} still uses shortener ${host}: ${value}`);
+    // a short link that no longer resolves stays as the artist wrote it, marked in dead-links.json
+    if (SHORTENERS.has(host) && !Object.hasOwn(dead.urls || {}, value)) problems.push(`${label}: ${where} still uses shortener ${host}: ${value}`);
   }
 });
 
 // data/dead-links.json: each entry needs a since date and a note; a listed URL must still be in the data.
-const DEAD = path.join(ROOT, "data/dead-links.json");
-const dead = JSON.parse(await fs.readFile(DEAD, "utf8"));
 const allUrls = new Set((directory.people || []).flatMap(p => [p.website, ...(p.bioLinks || [])]).filter(Boolean));
 for (const kind of ["hosts", "urls"]) {
   if (typeof dead[kind] !== "object" || dead[kind] === null || Array.isArray(dead[kind])) problems.push(`dead-links: "${kind}" must be an object, even when empty ({})`);

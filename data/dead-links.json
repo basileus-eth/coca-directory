@@ -3,6 +3,8 @@
   "foundation.app": { "since": "2026-12-07", "note": "Foundation is offline" }
  },
  "urls": {
-  "http://www.linktr.ee/arlosinclair.com": { "since": "2026-12-07", "note": "Page not found" }
+  "http://www.linktr.ee/arlosinclair.com": { "since": "2026-12-07", "note": "Page not found" },
+  "https://shorturl.at/UHyPJ": { "since": "2026-12-20", "note": "Short link not found" },
+  "https://spoti.fi/3s2tbtx": { "since": "2026-12-20", "note": "Short link goes to the Spotify home page" }
  }
 }
