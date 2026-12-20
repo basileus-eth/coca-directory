@@ -6,9 +6,11 @@ Live page: https://basileus-eth.github.io/coca-directory/
 
 ## Updating
 
+Run `just hooks` once per clone to turn on the pre-commit checks (identity, gitleaks, and `just check`; needs `just` and `gitleaks`).
+
 1. Replace `data/people.json`.
 2. Run `node scripts/resolve-links.mjs` and review `data/link-report.md`.
-3. Run `node scripts/validate-data.mjs`.
+3. Run `just check` (it runs `node scripts/validate-data.mjs`).
 4. Run `node scripts/fetch-media.mjs`, with `--refresh` after a profile refresh so changed avatars and banners download again. If `git status` shows `media/originals/basileus_eth-avatar.*` as changed, redo the animated icon (see Maintainer icon).
 5. Test locally with `python3 -m http.server`.
 6. Commit on a branch and open a pull request. Data refreshes go through a pull request too.
