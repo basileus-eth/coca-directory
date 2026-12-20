@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Fail if data/people.json has a non-http(s) URL, a shortener, a repeated
+// Fail if data/people.json has a non-http(s) URL, a shortener (unless that
+// exact URL is marked in data/dead-links.json), a repeated
 // handle, or a person without a handle or name. Also fail on an incomplete,
 // malformed, or unused entry in data/dead-links.json.
 
