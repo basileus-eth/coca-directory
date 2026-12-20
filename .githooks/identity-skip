@@ -1,0 +1,2 @@
+# Paths whose content the identity check skips: public artist data that matches by chance.
+data/people.json

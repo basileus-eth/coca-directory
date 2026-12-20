@@ -1,0 +1,27 @@
+{
+  "extraKnownMarketplaces": {
+    "dev-process": {
+      "source": {
+        "source": "github",
+        "repo": "basileus-eth/dev-process"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "basileus-process@dev-process": true,
+    "ponytail@ponytail": true,
+    "mattpocock-skills@mattpocock": true
+  }
+}
