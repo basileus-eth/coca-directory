@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Pre-commit gate:
+#   1. identity-check  owner's real identity; patterns kept outside the repo
+#   2. gitleaks        secrets in the staged changes
+#   3. just check      the repo's own checks, run on a copy of the staged files
+# Installed with `just hooks` (git config core.hooksPath .githooks).
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+echo "pre-commit: identity check"
+.githooks/identity-check index
+
+echo "pre-commit: gitleaks"
+if ! command -v gitleaks >/dev/null; then
+  echo "pre-commit: gitleaks not installed, run 'brew install gitleaks'" >&2
+  exit 1
+fi
+gitleaks git --pre-commit --staged --redact --no-banner .
+
+echo "pre-commit: just check"
+# check a copy of the staged files, so unstaged edits cannot make a broken commit pass
+STAGED="$(mktemp -d)"
+trap 'rm -rf "$STAGED"' EXIT
+git checkout-index -a --prefix="$STAGED/"
+cd "$STAGED"
+# git exports GIT_DIR, GIT_INDEX_FILE, and others to hooks; a test's temp repos must not inherit them
+unset $(git rev-parse --local-env-vars)
+env -u ANTHROPIC_API_KEY just check
+
+echo "pre-commit: OK"

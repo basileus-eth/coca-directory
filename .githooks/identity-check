@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Refuses commits that would reveal the repo owner's real identity.
+#
+# Patterns live OUTSIDE the repo -- committing them would itself be the leak:
+#   ~/.config/git/identity-denylist  (one case-insensitive extended regex per
+#   line; blank lines and # comments ignored)
+#
+# Usage: identity-check index            staged tree, file names, author/committer
+#        identity-check message <file>   commit message
+# Called from the pre-commit and commit-msg hooks. Fails loudly if the denylist
+# is missing -- no silent pass.
+#
+# .githooks/identity-skip (tracked, optional): one exact staged file path per
+# line (not itself, no folders or wildcards) whose staged content is not
+# scanned, for public data that matches by chance (another person's name).
+# File names, identities, and the message are still checked.
+
+set -euo pipefail
+
+DENYLIST="${HOME}/.config/git/identity-denylist"
+PAT="$(mktemp)"
+trap 'rm -f "$PAT"' EXIT
+grep -v -E '^[[:space:]]*(#|$)' "$DENYLIST" > "$PAT" 2>/dev/null || true
+if [[ ! -s "$PAT" ]]; then
+  echo "identity-check: no patterns in $DENYLIST -- refusing to commit." >&2
+  exit 1
+fi
+
+fail=0
+# check <label> <fn>: fn exits 0 on a match (hits on stdout), 1 on none.
+check() {
+  local out rc=0
+  out="$("$2")" || rc=$?
+  case "$rc" in
+    0) echo "identity-check: real-identity match in $1:" >&2; echo "$out" >&2; fail=1 ;;
+    1) ;;
+    *) echo "identity-check: scanning $1 failed (exit $rc)" >&2; exit 1 ;;
+  esac
+}
+
+SKIP=()
+# read the staged copy, so the list that applies is the one this commit carries
+while IFS= read -r p; do
+  [[ -z "$p" || "$p" == \#* ]] && continue
+  # only a staged file in git's own spelling, so a wildcard, a folder, or ./x cannot hide more
+  if [[ "$(git ls-files -- ":(literal)$p")" != "$p" ]]; then
+    echo "identity-check: identity-skip line '$p' is not a staged file" >&2
+    exit 1
+  fi
+  if [[ "$p" == .githooks/identity-skip ]]; then
+    echo "identity-check: identity-skip cannot skip itself" >&2
+    exit 1
+  fi
+  SKIP+=(":(exclude,literal)$p")
+done < <(git show :.githooks/identity-skip 2>/dev/null || true)
+
+# ${SKIP[@]+...}: an empty array trips set -u in bash 3.2
+staged_content() { git grep --cached -n -I -i -E -f "$PAT" -- . ${SKIP[@]+"${SKIP[@]}"}; }
+file_names() { git ls-files | grep -i -E -f "$PAT"; }
+identities() { printf '%s\n' "$(git var GIT_AUTHOR_IDENT)" "$(git var GIT_COMMITTER_IDENT)" | grep -i -E -f "$PAT"; }
+# Everything from git's scissors line down (`commit -v` diff) is stripped by git.
+message() { sed '/^# -* >8 -*$/,$d' "$MSG_FILE" | grep -v '^#' | grep -n -i -E -f "$PAT"; }
+
+case "${1:-}" in
+  index)
+    check "staged content" staged_content
+    check "file names" file_names
+    check "commit author/committer (fix user.name/user.email)" identities
+    ;;
+  message)
+    MSG_FILE="$2"
+    check "commit message" message
+    ;;
+  *)
+    echo "usage: identity-check index | message <file>" >&2
+    exit 2
+    ;;
+esac
+
+exit "$fail"

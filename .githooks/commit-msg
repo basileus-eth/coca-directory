@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Block commit messages that reveal the owner's real identity (see identity-check).
+set -euo pipefail
+"$(git rev-parse --show-toplevel)/.githooks/identity-check" message "$1"
